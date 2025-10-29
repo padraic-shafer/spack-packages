@@ -152,6 +152,7 @@ class Slepc(Package, CudaPackage, ROCmPackage):
         depends_on("petsc {0}".format(rocm_dep), when=rocm_dep)
 
     patch("install_name_371.patch", when="@3.7.1")
+    patch("0001-Use-shutil-to-rm-directories.patch")
 
     # Arpack can not be used with 64bit integers.
     conflicts("+arpack", when="@:3.12 ^petsc+int64")
